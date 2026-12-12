@@ -5,6 +5,7 @@ __pycache__/
 library/cache/
 .env.deepseek
 library/features/graph-viewer.html
+library/features/atlas.html
 
 # third-party papers: kept on disk, not committed (licences differ per paper)
 papers/**/*.pdf

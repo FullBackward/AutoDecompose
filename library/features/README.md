@@ -30,6 +30,25 @@ so that their bytes do not depend on the checkout.
 Whoever changes an extractor raises its version, reruns `--all` and, for `feature_terms.py`,
 `--write-report`, and commits code and output together.
 
+## Reading every entry in one page
+
+```
+library/tools/py.sh library/tools/features/atlas.py             # writes features/atlas.html
+```
+
+The atlas is for a reader who has no time to open each entry. Part 1 is a table of the 17 moves:
+the definition from `protocol.md`, the number of entries by language, the median number of
+children, the median length of the parent and of the children, and one typical entry chosen by a
+stated rule. Part 2 has one card for each of the 229 entries, grouped by move. A card gives the
+intent, the parent statement, each child statement with the way it was closed, one claim of the
+entry with its latest verdict, and one bar for each declaration that shows its length in source
+lines. Above the cards of a move, one small picture for each entry shows the same bars, so that
+the shapes of the entries can be compared. A filter selects by text, language and status.
+
+The page opens in a browser without a server. It is generated from `protocol.md`, the entries,
+`graph-features.jsonl` and the checks, so it is git-ignored; rebuild it after any of them
+changes. Two runs on the same inputs give the same bytes.
+
 ## Looking at the graphs
 
 ```

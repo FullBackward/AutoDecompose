@@ -47,8 +47,9 @@ own instructions with `--help`.
 | `feature_terms_lex.py` | The statement parser that `feature_terms.py` uses |
 | `feature_gold.py` | Compares the Lean graph with dependency data from the Lean compiler; `library/features/gold-lean.md` gives the results |
 | `lean_deps.lean` | A Lean script that prints, for each constant of a built module, the constants in its statement and in its proof. It runs inside a built source with that source's Lean version |
+| `atlas.py` | Writes `library/features/atlas.html`, one page with a table of the 17 moves and a short card for each entry |
 | `graph_viewer.py` | Writes `library/features/graph-viewer.html`, a page that shows the graph of each entry |
 | `graph_viewer_template.html` | The page layout and script that `graph_viewer.py` fills |
 
-`graph_viewer.py` imports `common.py` and `record_verdict.py` from this folder; the other feature tools
+`atlas.py` and `graph_viewer.py` import `common.py` and `record_verdict.py` from this folder; the other feature tools
 import only each other. `library/features/README.md` describes their outputs.
