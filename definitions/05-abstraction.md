@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | Draft 0.2, 25 November 2026. Ours; survey N found no abstraction of a decomposition across proof assistants |
+| Status | Draft 0.3, 19 December 2026. The record level and its two laws are new, and the owner has not reviewed them. Ours; survey N found no abstraction of a decomposition across proof assistants |
 | Part of the thesis | Part 2, the abstraction. It is what "for all formal languages" needs |
 | Needs | [02](02-graph.md), [04](04-linkage.md) |
 
@@ -37,6 +37,32 @@ pattern equal to the statement.
 same abstract graphs. When one theorem with one decomposition is written in two languages, the
 two rules give the same abstract graph.
 
+**Level.** An abstraction has a level, which is what it keeps. A finer level keeps more. The
+table above is one level. It is coarse, and it serves to say that two decompositions are of the
+same kind.
+
+**The record level.** The record level is the level that carries a statement from one proof
+assistant to another. A record is a statement of a simply typed logic over named concepts
+(decision of 13 December 2026). At this level the abstraction keeps the concept of each
+constant. It forgets only the name that one library gives to the concept.
+
+**Up and down.** For a proof assistant X, the rule *up* maps a statement of X to its record.
+The rule *down* maps a record to a statement of X.
+
+**The return law.** For each statement s of X, the statement that *down* for X makes from the
+record of s is equivalent to s, and X proves the equivalence. The two texts need not be
+identical (the owner, 19 December 2026). So a record can have one normal form for all proof
+assistants.
+
+**The transfer law.** For each statement s of X and each other proof assistant Y, the statement
+that *down* for Y makes from the record of s is equivalent to s, or the rule reports what Y
+lacks.
+
+**Loses nothing.** The record level loses nothing for a statement when the two laws hold for
+that statement. This is the owner's requirement of 19 December 2026: the transformation "is
+not losing details", it is "not producing two different statements", and "they should be
+equivalent", also "when going from the abstraction back down to the original proof assistant".
+
 ## Why it is defined this way
 
 - Without an abstraction, a decomposition in Lean and the same decomposition in Isabelle are two
@@ -48,6 +74,14 @@ two rules give the same abstract graph.
   differ in the logic, in the library and in the prover (file 12, "Between two languages"). The
   abstraction removes the difference of notation and of names. The difference of the library is
   context to build (file 01). The difference of the prover is the reach (file 07).
+- **Two levels, for two uses.** A statement cannot go down again from a level that forgets
+  which concept a constant is. So the harness needs the record level, which loses nothing. The
+  theory of decomposition needs a coarser level, at which two decompositions with different
+  constants can be of the same kind.
+- **The two laws are not checked in the same way.** In the return law, both statements belong
+  to one proof assistant, so that proof assistant can prove the equivalence. In the transfer
+  law, no proof assistant holds both statements. The owner's direction of 19 December 2026 is
+  that this law rests on a symbolic method, by concepts first (survey W).
 
 ## Where it comes from
 
@@ -96,3 +130,12 @@ lemma serves which theorem.
 - 26 November 2026. Added: what the abstraction does not carry between two languages, after the
   owner's direction on the definition of a language and the range of its context. The word
   "abstraction" of Barkeshli and others is marked as a different sense.
+- 19 December 2026. Added, as a draft of the assistant: the level of an abstraction, the record
+  level, the rules up and down, the return law, the transfer law and "loses nothing". The
+  reason is the owner's requirement of the same day that the abstraction keeps enough detail
+  for the way down, into each other proof assistant and back into the first. The table of what
+  the abstraction forgets is now one coarse level, and open question 2 has a first answer: at
+  least two levels. The owner has not reviewed this wording.
+- 19 December 2026. The owner chose the form of the return law: the statement that comes back
+  must be equivalent, with a proof by the proof assistant, and it need not be the identical
+  text.

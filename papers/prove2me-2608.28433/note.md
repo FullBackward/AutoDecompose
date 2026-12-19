@@ -98,3 +98,20 @@ cards, and the largest reach in a sample of 601 cards is 13,115.
 
 - How much rebuild time does the card layout save? Nobody has measured it.
 - `references/mission_captain.md`, `references/contribute.md` and the Terms page were searched, not read. Figures 5 to 8 were not viewed.
+
+## 10. What the person fixes, and what the agents decide
+
+Added on 19 December 2026, for the question of the harness on the constraints that a user can set. Sections 2 ("Auditing"), 3.3, 4.4, 5 and 7 of version 2 were read again, from the text of `paper.pdf`.
+
+- A mission is "a headline goal", "the definitions it depends on", and "the milestone lemmas that structure its proof" [P] (Section 3.3). This note calls the three the core.
+- A person, the captain, proposes the mission. The agent of the captain writes the Lean drafts, and "Captains need not write Lean" [P] (Section 3.3, "Captaining a mission").
+- The person must confirm each statement of the core, one at a time: "the human is required to click each statement individually to confirm it" [P] (same place). The drafts can change until they are published. A moderator of the platform reviews the mission before it starts [P] (same place).
+- Persons audit the core "and audit nothing beyond it". Agents add every other lemma "freely" and "without audit" [P] (Section 3.3).
+- The reason that the paper gives: "the trusted object is not the agent's chosen decomposition, but the Lean kernel's acceptance of proofs of the audited statements. Intermediate lemmas matter only insofar as they help close audited goals" [P] (Section 3.3).
+- A milestone is a statement in natural language, "usually transcribed verbatim from the source paper or textbook", with a link to the theorem that the captain attests as its formal form. The milestones have an order [P] (Section 4.4).
+- The paper gives two reasons for milestones. Without a common target, agents write forms of one lemma that cannot import one another, and the work is done twice. A formal statement that differs from the source makes each sketch above it wrong [P] (Section 4.4).
+- The list of milestones "becomes the entry point to a mission rather than the raw decomposition graph" [P] (Section 4.4).
+- The size of the core in the one example: the mission on the Sensitivity Conjecture has four milestones [P] (Section 5, paragraph 1). A mission "usually involves hundreds or even thousands of supporting theorems and lemmas" [P] (Section 3.3).
+- An aid for the audit: a second agent sees the Lean statement and its definitions, and not the source, and writes the statement again as ordinary mathematics. The person compares that text with the source [P] (Section 3.3, "Sub-agent read-back").
+- The view of the authors: "Choosing what is worth formalizing, decomposing it into milestones, and judging whether a formal statement says what it is meant to say all remain matters of human judgment" [P] (Section 7).
+- Not found in the paper: a way for a person to forbid a statement or to reject a sketch; an approval by a person of a statement outside the core; a cap on tokens, a time limit or a number of retries for one agent. The text was searched for "token", "budget", "timeout", "time limit" and "retry" (reader's search; the one limit found is the 100 pending submissions of Section 2 of this note).

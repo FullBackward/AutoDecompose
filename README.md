@@ -103,6 +103,25 @@ nearAI_Isabelle harness, imported rather than copied.
   (the split check and its gaps, the scaling problem of Prove2Me, what
   companies add, public data on machine-made splits). The PDFs stay on disk
   and are not committed.
+- `papers/survey-N-results-2026-11-25.md`, `papers/survey-O-results-2026-11-26.md`
+  and `papers/survey-P-results-2026-11-26.md`: earlier formalisations of a
+  decomposition as a graph, how other works measure a prover, and HOL Light as
+  a language for the thesis.
+- `papers/survey-Q-results-2026-12-12.md` to `papers/survey-W-results-2026-12-19.md`:
+  the surveys for the universal harness. Q: one representation for formal
+  problems, and the choice of a proof assistant. R: programs written as
+  functions of the logic, with six examples in Lean, Isabelle and Rocq. S:
+  PutnamBench and NTP4VC in the three proof assistants. T: how programs are
+  verified today. U: a tool for one problem, with a person who reviews the
+  decomposition. V: one result from parts that different proof assistants
+  proved. W: a guarantee for the conversion from a specification to a statement
+  of a proof assistant, with a Rocq file that shows what a realization check
+  guarantees.
+- `papers/sources-index.md`: each source that was checked for the universal
+  harness, by subject, with how far it was read and where it is used; and a
+  list of every survey of the repository.
+- `definitions/`: the definitions of the thesis on decomposition. Start at
+  `definitions/README.md`.
 
 ## The decomposition library
 
@@ -122,6 +141,25 @@ structure of its statements and proofs. A rerun gives the same bytes; see
 
 The experimental evidence the note cites (pass-1 analysis, rep-1 analysis, the
 three-run comparison table) stays in `nearAI_Isabelle/docs/`.
+
+## Artifacts
+
+Five pages from the work in this repository are published as Claude artifacts.
+Each one is a single web page on claude.ai. An artifact is private to its owner
+until the owner shares it, so a link below opens only for a person who has
+access.
+
+| Date | Artifact | What it shows | Where its content comes from |
+|---|---|---|---|
+| 16 November 2026 | [Library Decomposition Graphs](https://claude.ai/artifact/SsvTFMjx9cmNwn6MUQ832Z) | A viewer with two panes. The reader picks an entry of the library. The page draws the graph of its declarations with the parent first, and it gives the reasons why the entry is recorded as a good decomposition. | `library/tools/features/graph_viewer.py`, which writes a page of the same kind to `library/features/graph-viewer.html` |
+| 30 November 2026 | [Decomposition Graph Example](https://claude.ai/artifact/666Svjngbr2bm47sinQxW4) | One worked example, "6 divides n³ − n" with two children, as one graph of statements, with the context for Lean and for Isabelle. | A drawing for the discussion of `definitions/05-abstraction.md`. Its facts on the two libraries are not checked. |
+| 13 December 2026 | [Route 3 showcase](https://claude.ai/artifact/DKX7txm6g4nLDWnT5yfqSc) | Six small programs written as functions of the logic, in Lean, Isabelle and Rocq, with the record that the three texts share and the gaps that each proof assistant leaves. | `papers/survey-R-results-2026-12-13.md`, whose appendices hold the three source files |
+| 13 December 2026 | [Option B showcase](https://claude.ai/artifact/KKD9FKmmddvT9m1CL5UsDS) | Routes 1 and 2 on real items of PutnamBench and NTP4VC, in Lean, Isabelle and Rocq. Five problems in their three statements, one program with its verification condition, and what the division of integers means in each proof assistant. | `papers/survey-S-results-2026-12-13.md`, whose appendices hold the files and the counting script |
+| 19 December 2026 | [Universal harness workflow](https://claude.ai/artifact/S3yoY7DifNFWpmU27daEps) | The workflow of the harness in nine steps as one diagram, the three layers, the symbolic checks of equivalence between Lean, Isabelle and Rocq (the return law, the method by concepts, a proof for each pair), and the library check that advises a proof assistant, on one C function as the running example. | `papers/survey-W-results-2026-12-19.md` and `definitions/05-abstraction.md`. The page and its check files are in the untracked folder `local/harness-workflow-page/` |
+
+Two more pages are generated in the repository and are not published. They are
+`library/features/atlas.html` and `library/features/graph-viewer.html`, and
+`library/features/README.md` gives the commands that write them.
 
 ## Conventions
 
